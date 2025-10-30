@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palpite de Futebol</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Palpite de Futebol</h1>
+
+        <!-- ===== CONFRONTO DIRETO ===== -->
+        <section>
+            <h2>Confronto Direto</h2>
+
+            <div class="grupo">
+                <h3>Time 1</h3>
+                <div class="option-row">
+                    <input type="number" id="ultimo1-time1-t1" placeholder="Time 1">
+                    <label for="ultimo1-time1-t1">Jogo 1</label>
+                    <input type="number" id="ultimo1-time2-t1" placeholder="Time 2">
+                </div>
+                <div class="option-row">
+                    <input type="number" id="ultimo2-time1-t1" placeholder="Time 1">
+                    <label for="ultimo2-time1-t1">Jogo 2</label>
+                    <input type="number" id="ultimo2-time2-t1" placeholder="Time 2">
+                </div>
+                <div class="option-row">
+                    <input type="number" id="ultimo3-time1-t1" placeholder="Time 1">
+                    <label for="ultimo3-time1-t1">Jogo 3</label>
+                    <input type="number" id="ultimo3-time2-t1" placeholder="Time 2">
+                </div>
+                <div class="option-row">
+                    <input type="number" id="ultimo4-time1-t1" placeholder="Time 1">
+                    <label for="ultimo4-time1-t1">Jogo 4</label>
+                    <input type="number" id="ultimo4-time2-t1" placeholder="Time 2">
+                </div>
+                <div class="option-row">
+                    <input type="number" id="ultimo5-time1-t1" placeholder="Time 1">
+                    <label for="ultimo5-time1-t1">Jogo 5</label>
+                    <input type="number" id="ultimo5-time2-t1" placeholder="Time 2">
+                </div>
+            </div>
+
+            <div class="grupo">
+                <h3>Time 2</h3>
+                <div class="option-row">
+                    <input type="number" id="ultimo1-time1-t2" placeholder="Time 1">
+                    <label for="ultimo1-time1-t2">Jogo 1</label>
+                    <input type="number" id="ultimo1-time2-t2" placeholder="Time 2">
+                </div>
+                <div class="option-row">
+                    <input type="number" id="ultimo2-time1-t2" placeholder="Time 1">
+                    <label for="ultimo2-time1-t2">Jogo 2</label>
+                    <input type="number" id="ultimo2-time2-t2" placeholder="Time 2">
+                </div>
+                <div class="option-row">
+                    <input type="number" id="ultimo3-time1-t2" placeholder="Time 1">
+                    <label for="ultimo3-time1-t2">Jogo 3</label>
+                    <input type="number" id="ultimo3-time2-t2" placeholder="Time 2">
+                </div>
+                <div class="option-row">
+                    <input type="number" id="ultimo4-time1-t2" placeholder="Time 1">
+                    <label for="ultimo4-time1-t2">Jogo 4</label>
+                    <input type="number" id="ultimo4-time2-t2" placeholder="Time 2">
+                </div>
+                <div class="option-row">
+                    <input type="number" id="ultimo5-time1-t2" placeholder="Time 1">
+                    <label for="ultimo5-time1-t2">Jogo 5</label>
+                    <input type="number" id="ultimo5-time2-t2" placeholder="Time 2">
+                </div>
+            </div>
+
+            <div class="grupo">
+                <h3>Confrontos Diretos</h3>
+                <div class="option-row">
+                    <input type="number" id="confronto1-time1" placeholder="Time 1">
+                    <label for="confronto1-time1">Partida 1</label>
+                    <input type="number" id="confronto1-time2" placeholder="Time 2">
+                </div>
+                <div class="option-row">
+                    <input type="number" id="confronto2-time1" placeholder="Time 1">
+                    <label for="confronto2-time1">Partida 2</label>
+                    <input type="number" id="confronto2-time2" placeholder="Time 2">
+                </div>
+                <div class="option-row">
+                    <input type="number" id="confronto3-time1" placeholder="Time 1">
+                    <label for="confronto3-time1">Partida 3</label>
+                    <input type="number" id="confronto3-time2" placeholder="Time 2">
+                </div>
+                <div class="option-row">
+                    <input type="number" id="confronto4-time1" placeholder="Time 1">
+                    <label for="confronto4-time1">Partida 4</label>
+                    <input type="number" id="confronto4-time2" placeholder="Time 2">
+                </div>
+                <div class="option-row">
+                    <input type="number" id="confronto5-time1" placeholder="Time 1">
+                    <label for="confronto5-time1">Partida 5</label>
+                    <input type="number" id="confronto5-time2" placeholder="Time 2">
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ===== ESTATÍSTICAS DOS TIMES ===== -->
+        <section>
+            <h2>Estatísticas dos Times</h2>
+            <div class="option-row">
+                <input type="number" id="ganhos-time1" placeholder="Time 1">
+                <label>Jogos Ganhos</label>
+                <input type="number" id="ganhos-time2" placeholder="Time 2">
+            </div>
+            <div class="option-row">
+                <input type="number" id="btts-time1" placeholder="Time 1">
+                <label>Ambos Times Marcam</label>
+                <input type="number" id="btts-time2" placeholder="Time 2">
+            </div>
+            <div class="option-row">
+                <input type="number" id="over25-time1" placeholder="Time 1">
+                <label>Mais de 2,5 Gols</label>
+                <input type="number" id="over25-time2" placeholder="Time 2">
+            </div>
+            <div class="option-row">
+                <input type="number" id="primeiro-gol-time1" placeholder="Time 1">
+                <label>Primeiro a Marcar</label>
+                <input type="number" id="primeiro-gol-time2" placeholder="Time 2">
+            </div>
+            <div class="option-row">
+                <input type="number" id="sofre-primeiro-time1" placeholder="Time 1">
+                <label>Primeiro a Sofrer Gol</label>
+                <input type="number" id="sofre-primeiro-time2" placeholder="Time 2">
+            </div>
+            <div class="option-row">
+                <input type="number" id="empate-vitoria-time1" placeholder="Time 1">
+                <label>Empate ou Vitória</label>
+                <input type="number" id="empate-vitoria-time2" placeholder="Time 2">
+            </div>
+            <div class="option-row">
+                <input type="number" id="vitoria-1tempo-time1" placeholder="Time 1">
+                <label>Vitória no 1° Tempo</label>
+                <input type="number" id="vitoria-1tempo-time2" placeholder="Time 2">
+            </div>
+            <div class="option-row">
+                <input type="number" id="clean-sheet-time1" placeholder="Time 1">
+                <label>Não Sofrer Gol</label>
+                <input type="number" id="clean-sheet-time2" placeholder="Time 2">
+            </div>
+        </section>
+
+        <!-- ===== ESTATÍSTICAS MÉDIAS ===== -->
+        <section>
+            <h2>Estatísticas Médias</h2>
+            <div class="option-row">
+                <input type="number" id="gols-marcados-time1" placeholder="Time 1">
+                <label>Gols Marcados</label>
+                <input type="number" id="gols-marcados-time2" placeholder="Time 2">
+            </div>
+            <div class="option-row">
+                <input type="number" id="gols-sofridos-time1" placeholder="Time 1">
+                <label>Gols Sofridos</label>
+                <input type="number" id="gols-sofridos-time2" placeholder="Time 2">
+            </div>
+            <div class="option-row">
+                <input type="number" id="xg-time1" placeholder="Time 1">
+                <label>Gols Esperados (xG)</label>
+                <input type="number" id="xg-time2" placeholder="Time 2">
+            </div>
+            <div class="option-row">
+                <input type="number" id="xg-sofridos-time1" placeholder="Time 1">
+                <label>xG Sofridos</label>
+                <input type="number" id="xg-sofridos-time2" placeholder="Time 2">
+            </div>
+            <div class="option-row">
+                <input type="number" id="chutes-time1" placeholder="Time 1">
+                <label>Chutes</label>
+                <input type="number" id="chutes-time2" placeholder="Time 2">
+            </div>
+            <div class="option-row">
+                <input type="number" id="chutes-gol-time1" placeholder="Time 1">
+                <label>Chutes no Gol</label>
+                <input type="number" id="chutes-gol-time2" placeholder="Time 2">
+            </div>
+            <div class="option-row">
+                <input type="number" id="escanteios-time1" placeholder="Time 1">
+                <label>Escanteios</label>
+                <input type="number" id="escanteios-time2" placeholder="Time 2">
+            </div>
+            <div class="option-row">
+                <input type="number" id="cartoes-time1" placeholder="Time 1">
+                <label>Cartões</label>
+                <input type="number" id="cartoes-time2" placeholder="Time 2">
+            </div>
+        </section>
+
+        <!-- ===== ODDS ===== -->
+        <section>
+            <h2>Odds da Casa</h2>
+            <div class="odds-group">
+                <label for="oddCasa">Vitória Casa:</label>
+                <input type="number" id="oddCasa" step="0.01" placeholder="Ex: 1.80">
+            </div>
+            <div class="odds-group">
+                <label for="oddEmpate">Empate:</label>
+                <input type="number" id="oddEmpate" step="0.01" placeholder="Ex: 3.20">
+            </div>
+            <div class="odds-group">
+                <label for="oddFora">Vitória Fora:</label>
+                <input type="number" id="oddFora" step="0.01" placeholder="Ex: 4.00">
+            </div>
+            <hr>
+            <div class="odds-group">
+                <label for="oddMais15">Mais de 1.5 Gols:</label>
+                <input type="number" id="oddMais15" step="0.01" placeholder="Ex: 1.50">
+            </div>
+            <div class="odds-group">
+                <label for="oddMais25">Mais de 2.5 Gols:</label>
+                <input type="number" id="oddMais25" step="0.01" placeholder="Ex: 2.00">
+            </div>
+            <div class="odds-group">
+                <label for="oddMenos35">Menos de 3.5 Gols:</label>
+                <input type="number" id="oddMenos35" step="0.01" placeholder="Ex: 1.60">
+            </div>
+            <div class="odds-group">
+                <label for="oddAmbosMarcam">Ambos Marcam:</label>
+                <input type="number" id="oddAmbosMarcam" step="0.01" placeholder="Ex: 1.90">
+            </div>
+        </section>
+
+
+        <!-- ===== BOTÕES ===== -->
+        <section class="botoes">
+            <button id="auto-preencher">Preenchimento Automático</button>
+            <button id="gerar-analise">Gerar Análise</button>
+            <button id="limpar">Limpar</button>
+            <button id="gerar-combinada">Aposta Combinada</button>
+        </section>
+
+        <!-- ===== RESULTADO DA ANÁLISE ===== -->
+        <div id="resultado-analise" class="resultado"></div>
+
+
+        <!-- ===== APOSTA COMBINADA (destaque visual) ===== -->
+        <section id="bloco-combinada">
+
+
+            <h2>🎯 Sugestão Aposta Combinada</h2>
+            <div id="resultado-combinada" class="resultado-combinada">
+                <!-- Aqui será exibida a aposta combinada via JS -->
+            </div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

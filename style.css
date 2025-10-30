@@ -1,0 +1,180 @@
+/* ===== BODY ===== */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #0f172a;
+    color: #f8fafc;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 900px;
+}
+
+/* ===== SECTIONS / CARDS ===== */
+section {
+    background-color: #1e293b;
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+section h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #38bdf8;
+}
+
+/* ===== LINHAS DE INPUT ===== */
+.option-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+    gap: 15px;
+    transition: 0.2s;
+}
+
+.option-row input {
+    flex: 1 1 100px;
+    max-width: 150px;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    background: #0f172a;
+    color: #f8fafc;
+    font-size: 1rem;
+}
+
+.option-row label {
+    flex: 1 1 140px;
+    min-width: 120px;
+    text-align: center;
+}
+
+.option-row:focus-within {
+    outline: 2px solid #38bdf8;
+    border-radius: 10px;
+}
+
+/* ===== GRUPOS DE ESTATÍSTICAS ===== */
+.estatistica {
+    margin-bottom: 25px;
+}
+
+/* ===== ODDS DA CASA ===== */
+.odds-group {
+    margin: 12px 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.odds-group label {
+    margin-bottom: 5px;
+    color: #38bdf8;
+}
+
+.odds-group input {
+    width: 100%;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    background: #0f172a;
+    color: #f8fafc;
+    font-size: 1rem;
+}
+
+.odds-group input:focus {
+    outline: none;
+    border-color: #38bdf8;
+    box-shadow: 0 0 6px #38bdf8;
+}
+
+/* ===== BOTÕES ===== */
+section button {
+    padding: 12px 25px;
+    margin: 10px 5px 0 5px;
+    border-radius: 10px;
+    border: none;
+    background-color: #38bdf8;
+    color: #0f172a;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+section button:hover {
+    background-color: #0ea5e9;
+}
+
+/* ===== Resultado da análise ===== */
+#resultado-analise {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 10px;
+    background: #1e293b;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    color: #f1f5f9;
+}
+
+#resultado-analise h3 {
+    color: #38bdf8;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+#resultado-analise p {
+    margin: 5px 0;
+    font-weight: 500;
+}
+
+/* ===== RESULTADO COMBINADA ===== */
+.resultado-combinada {
+    margin-top: 10px;
+}
+
+.card-combinada {
+    background: linear-gradient(135deg, #f59e0b, #fcd34d);
+    color: #0f172a;
+    padding: 12px 16px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    font-weight: bold;
+    font-size: 1rem;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card-combinada:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+/* ===== RESPONSIVIDADE ===== */
+@media (max-width: 600px) {
+    .option-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .option-row input,
+    .option-row label {
+        width: 100%;
+        text-align: center;
+    }
+
+    section button {
+        width: 100%;
+        margin: 10px 0 0 0;
+    }
+
+    .resultado-combinada {
+        max-width: 100%;
+        font-size: 1em;
+        padding: 12px;
+    }
+}
