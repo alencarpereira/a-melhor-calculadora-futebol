@@ -18,6 +18,7 @@
 
             <div class="grupo">
                 <h3>Time 1</h3>
+                <!-- Últimos 5 jogos Time 1 -->
                 <div class="option-row">
                     <input type="number" id="ultimo1-time1-t1" placeholder="Time 1">
                     <label for="ultimo1-time1-t1">Jogo 1</label>
@@ -47,6 +48,7 @@
 
             <div class="grupo">
                 <h3>Time 2</h3>
+                <!-- Últimos 5 jogos Time 2 -->
                 <div class="option-row">
                     <input type="number" id="ultimo1-time1-t2" placeholder="Time 1">
                     <label for="ultimo1-time1-t2">Jogo 1</label>
@@ -103,7 +105,6 @@
                 </div>
             </div>
         </section>
-
 
         <!-- ===== ESTATÍSTICAS DOS TIMES ===== -->
         <section>
@@ -227,25 +228,25 @@
                 <label for="oddAmbosMarcam">Ambos Marcam:</label>
                 <input type="number" id="oddAmbosMarcam" step="0.01" placeholder="Ex: 1.90">
             </div>
+            <div class="odds-group">
+                <label for="oddEscanteios">Escanteios 5:</label>
+                <input type="number" id="oddEscanteios" step="0.01" placeholder="Ex: 1.90">
+            </div>
         </section>
-
 
         <!-- ===== BOTÕES ===== -->
         <section class="botoes">
             <button id="auto-preencher">Preenchimento Automático</button>
             <button id="gerar-analise">Gerar Análise</button>
             <button id="limpar">Limpar</button>
-            <button id="gerar-combinada">Aposta Combinada</button>
+            <button id="gerar-combinada" onclick="gerarApostaCombinadaValidada()">Aposta Combinada</button>
         </section>
 
         <!-- ===== RESULTADO DA ANÁLISE ===== -->
         <div id="resultado-analise" class="resultado"></div>
 
-
         <!-- ===== APOSTA COMBINADA (destaque visual) ===== -->
         <section id="bloco-combinada">
-
-
             <h2>🎯 Sugestão Aposta Combinada</h2>
             <div id="resultado-combinada" class="resultado-combinada">
                 <!-- Aqui será exibida a aposta combinada via JS -->

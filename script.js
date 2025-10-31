@@ -41,57 +41,9 @@ function insertMessage(text) {
     msg.innerHTML = `⚽ ${text}`;
 }
 
-// ========================== PREENCHIMENTO AUTOMÁTICO ==========================
-function preencherExemploGenerico(jogo = "Flamengo x Palmeiras") {
-    const t1Last = [2, 1, 3, 2, 1];
-    const t1LastOpp = [1, 0, 1, 1, 1];
-    const t2Last = [1, 2, 1, 0, 2];
-    const t2LastOpp = [0, 1, 2, 1, 1];
-    for (let i = 1; i <= 5; i++) {
-        setVal(`ultimo${i}-time1-t1`, t1Last[i - 1]);
-        setVal(`ultimo${i}-time2-t1`, t1LastOpp[i - 1]);
-        setVal(`ultimo${i}-time1-t2`, t2Last[i - 1]);
-        setVal(`ultimo${i}-time2-t2`, t2LastOpp[i - 1]);
-    }
-
-    const confrontosT1 = [2, 1, 0, 3, 1];
-    const confrontosT2 = [1, 1, 2, 2, 0];
-    for (let i = 1; i <= 5; i++) {
-        setVal(`confronto${i}-time1`, confrontosT1[i - 1]);
-        setVal(`confronto${i}-time2`, confrontosT2[i - 1]);
-    }
-
-    // Estatísticas gerais
-    setVal('ganhos-time1', 3); setVal('ganhos-time2', 2);
-    setVal('btts-time1', 4); setVal('btts-time2', 3);
-    setVal('over25-time1', 4); setVal('over25-time2', 3);
-    setVal('primeiro-gol-time1', 3); setVal('primeiro-gol-time2', 2);
-    setVal('sofre-primeiro-time1', 2); setVal('sofre-primeiro-time2', 3);
-    setVal('empate-vitoria-time1', 3); setVal('empate-vitoria-time2', 2);
-    setVal('vitoria-1tempo-time1', 2); setVal('vitoria-1tempo-time2', 1);
-    setVal('clean-sheet-time1', 1); setVal('clean-sheet-time2', 2);
-
-    // Médias
-    setVal('gols-marcados-time1', 2.1); setVal('gols-marcados-time2', 1.6);
-    setVal('gols-sofridos-time1', 1.1); setVal('gols-sofridos-time2', 0.9);
-    setVal('xg-time1', 1.9); setVal('xg-time2', 1.4);
-    setVal('xg-sofridos-time1', 1.05); setVal('xg-sofridos-time2', 0.95);
-    setVal('chutes-time1', 10.2); setVal('chutes-time2', 8.1);
-    setVal('chutes-gol-time1', 4.1); setVal('chutes-gol-time2', 3.0);
-    setVal('escanteios-time1', 6.5); setVal('escanteios-time2', 5.7);
-    setVal('cartoes-time1', 1.8); setVal('cartoes-time2', 2.6);
-
-    // Odds
-    setVal('oddCasa', 2.10); setVal('oddEmpate', 3.30); setVal('oddFora', 3.40);
-    setVal('oddMais15', 1.40); setVal('oddMais25', 2.10);
-    setVal('oddMenos35', 1.65); setVal('oddAmbosMarcam', 1.85);
-
-    insertMessage(`Exemplo carregado: ${jogo} — dados médios dos últimos 5 jogos.`);
-}
-
 // ========================== CAPTURA DE DADOS ==========================
 function capturarDados() {
-    const dados = {
+    return {
         ultimos: {
             t1: [...Array(5)].map((_, i) => getVal(`ultimo${i + 1}-time1-t1`)),
             t1_opp: [...Array(5)].map((_, i) => getVal(`ultimo${i + 1}-time2-t1`)),
@@ -129,19 +81,19 @@ function capturarDados() {
             mais15: getVal('oddMais15') || 1,
             mais25: getVal('oddMais25') || 1,
             menos35: getVal('oddMenos35') || 1,
-            ambos: getVal('oddAmbosMarcam') || 1
+            ambos: getVal('oddAmbosMarcam') || 1,
+            escanteios: getVal('oddEscanteios') || 1
         }
     };
-    return dados;
 }
 
+// ========================== LIMPAR ==========================
 function limparTudo() {
     document.querySelectorAll('input').forEach(i => i.value = '');
     const res = document.getElementById('resultado-analise');
     if (res) res.innerHTML = '';
     const msg = document.getElementById('mensagem-exemplo');
     if (msg) msg.remove();
-
     const combinada = document.getElementById('resultado-combinada');
     if (combinada) combinada.innerHTML = '';
 }
@@ -152,37 +104,68 @@ function calcularEV(prob, odd) {
     return Math.round((prob / 100 * odd - 1) * 100) / 100;
 }
 
-// ========================== CÁLCULO DE PROBABILIDADES ==========================
+// ========================== CÁLCULOS ==========================
 function calcularProbVitoria(dados) {
-    const forcaT1 = dados.medias.gols_m_t1 + dados.medias.xg_t1 * 0.5 + dados.medias.chutes_gol_t1 * 0.2 - dados.medias.gols_s_t1 - dados.medias.xg_s_t1 * 0.5;
-    const forcaT2 = dados.medias.gols_m_t2 + dados.medias.xg_t2 * 0.5 + dados.medias.chutes_gol_t2 * 0.2 - dados.medias.gols_s_t2 - dados.medias.xg_s_t2 * 0.5;
-    const total = Math.max(forcaT1 + forcaT2 + 0.25, 1);
-    const p1 = Math.round((forcaT1 / total) * 100);
-    const p2 = Math.round((forcaT2 / total) * 100);
-    return { time1: Math.max(0, p1), time2: Math.max(0, p2), empate: Math.max(0, 100 - p1 - p2) };
-}
+    const ataqueT1 = dados.medias.gols_m_t1 + dados.medias.xg_t1 + dados.medias.chutes_gol_t1 * 0.1;
+    const defesaT1 = dados.medias.gols_s_t1 + dados.medias.xg_s_t1;
+    const ataqueT2 = dados.medias.gols_m_t2 + dados.medias.xg_t2 + dados.medias.chutes_gol_t2 * 0.1;
+    const defesaT2 = dados.medias.gols_s_t2 + dados.medias.xg_s_t2;
 
-function calcularProbGols(dados) {
-    const mediaGols = (dados.medias.gols_m_t1 + dados.medias.gols_m_t2 + dados.medias.xg_t1 + dados.medias.xg_t2) / 2;
+    let relT1 = ataqueT1 / (ataqueT1 + defesaT2);
+    let relT2 = ataqueT2 / (ataqueT2 + defesaT1);
+
+    const historicoEmpate = 0.2;
+    const totalRel = relT1 + relT2;
+    relT1 = (relT1 / totalRel) * (1 - historicoEmpate);
+    relT2 = (relT2 / totalRel) * (1 - historicoEmpate);
+
     return {
-        mais15: Math.min(Math.round(mediaGols * 25), 100),
-        mais25: Math.min(Math.round(mediaGols * 18), 100),
-        menos35: Math.max(100 - Math.round(mediaGols * 15), 5)
+        time1: Math.round(relT1 * 100),
+        time2: Math.round(relT2 * 100),
+        empate: Math.round(historicoEmpate * 100)
     };
 }
 
+function calcularProbGols(dados) {
+    // Ponderação: 50% gols marcados, 30% xG, 20% chutes ao gol
+    const ataqueT1 = dados.medias.gols_m_t1 * 0.5 + dados.medias.xg_t1 * 0.3 + dados.medias.chutes_gol_t1 * 0.2;
+    const ataqueT2 = dados.medias.gols_m_t2 * 0.5 + dados.medias.xg_t2 * 0.3 + dados.medias.chutes_gol_t2 * 0.2;
+
+    const mediaCombinada = (ataqueT1 + ataqueT2) / 2;
+
+    // Histórico Over 1.5 e Over 2.5 (média últimos jogos)
+    const historicoOver15 = (dados.ultimos.t1.reduce((a, b) => a + b, 0) + dados.ultimos.t2.reduce((a, b) => a + b, 0)) / 10;
+    const historicoOver25 = ((dados.stats.over25_t1 + dados.stats.over25_t2) / 2) * 10;
+
+    // Probabilidade de +1.5 Gols
+    let probMais15 = Math.round(mediaCombinada * 18 + historicoOver15 * 12);
+    if (probMais15 > 100) probMais15 = 100;
+
+    // Probabilidade de +2.5 Gols (sempre <= +1.5)
+    let probMais25 = Math.round(mediaCombinada * 12 + historicoOver25 * 8);
+    if (probMais25 > probMais15) probMais25 = probMais15;
+
+    // Probabilidade de Menos 3.5 Gols (complementar)
+    let probMenos35 = Math.round(100 - probMais25 * 0.85);
+    if (probMenos35 < 0) probMenos35 = 0;
+
+    return { mais15: probMais15, mais25: probMais25, menos35: probMenos35 };
+}
+
+
+
+
 function calcularBTTS(dados) {
-    const t1 = dados.stats.btts_t1, t2 = dados.stats.btts_t2;
-    return { btts: Math.min(Math.round(((t1 + t2) / 10) * 100), 100) };
+    const prob = Math.min(Math.round((dados.stats.btts_t1 + dados.stats.btts_t2) / 2 * 20), 100);
+    return { btts: prob };
 }
 
 function calcularEscanteios(dados) {
-    const t1 = dados.medias.escanteios_t1 + dados.medias.chutes_t1 * 0.15;
-    const t2 = dados.medias.escanteios_t2 + dados.medias.chutes_t2 * 0.15;
-    return Math.min(Math.round((t1 + t2) * 8), 100);
+    const mediaEsc = (dados.medias.escanteios_t1 + dados.medias.escanteios_t2) / 2;
+    return Math.min(Math.round(mediaEsc * 10), 100);
 }
 
-// ========================== GERAR PALPITES ==========================
+// ========================== GERAR PALPITES COMPLETOS ==========================
 function gerarPalpitesCompletos(dados) {
     const probV = calcularProbVitoria(dados);
     const probG = calcularProbGols(dados);
@@ -190,18 +173,29 @@ function gerarPalpitesCompletos(dados) {
     const probE = calcularEscanteios(dados);
 
     const palpites = [
+        // Resultado
         { nome: 'Vitória Time 1', prob: probV.time1, justificativa: 'Ofensiva + histórico', ev: calcularEV(probV.time1, dados.odds.casa), tipo: 'vit' },
         { nome: 'Empate', prob: probV.empate, justificativa: 'Equilíbrio e empates históricos', ev: calcularEV(probV.empate, dados.odds.empate), tipo: 'emp' },
         { nome: 'Vitória Time 2', prob: probV.time2, justificativa: 'Ofensiva + histórico', ev: calcularEV(probV.time2, dados.odds.fora), tipo: 'vit' },
-        { nome: '+1.5 Gols', prob: probG.mais15, justificativa: 'Média gols combinada alta', ev: calcularEV(probG.mais15, dados.odds.mais15), tipo: 'gol' },
-        { nome: '+2.5 Gols', prob: probG.mais25, justificativa: 'Ataques produtivos', ev: calcularEV(probG.mais25, dados.odds.mais25), tipo: 'gol' },
+
+        // Gols / Ambos Marcam
+        { nome: '+1.5 Gols', prob: probG.mais15, justificativa: 'Média + xG + chutes', ev: calcularEV(probG.mais15, dados.odds.mais15), tipo: 'gol' },
+        { nome: '+2.5 Gols', prob: probG.mais25, justificativa: 'Média + histórico', ev: calcularEV(probG.mais25, dados.odds.mais25), tipo: 'gol' },
         { nome: 'Menos 3.5 Gols', prob: probG.menos35, justificativa: 'Tendência a poucos gols', ev: calcularEV(probG.menos35, dados.odds.menos35), tipo: 'gol' },
         { nome: 'Ambos Marcam', prob: probB.btts, justificativa: 'Times marcam com frequência', ev: calcularEV(probB.btts, dados.odds.ambos), tipo: 'btts' },
-        { nome: '+5 Escanteios', prob: probE, justificativa: 'Pressão ofensiva gera escanteios', ev: calcularEV(probE, 1.8), tipo: 'esc' }
+
+        // Escanteios
+        { nome: '+5 Escanteios', prob: probE, justificativa: 'Pressão ofensiva gera escanteios', ev: dados.odds.escanteios ? calcularEV(probE, dados.odds.escanteios) : 0, tipo: 'esc' }
     ];
 
+    // Ajustes lógicos
+    if (probG.mais15 > probB.btts) palpites.find(p => p.nome === 'Ambos Marcam').prob = Math.min(probB.btts, probG.mais15 - 10);
+    if (probG.mais25 > probG.menos35) palpites.find(p => p.nome === 'Menos 3.5 Gols').prob = Math.min(probG.menos35, probG.mais25 - 10);
+
+    // Ordenar **do maior para o menor** com base na probabilidade
     return palpites.sort((a, b) => b.prob - a.prob);
 }
+
 
 // ========================== EXIBIR RESULTADOS ==========================
 function exibirResultados(dados) {
@@ -227,67 +221,112 @@ function exibirResultados(dados) {
     });
 }
 
-// ========================== SUGESTÃO DE APOSTA COMBINADA ==========================
-function gerarApostaCombinada(dados) {
+// ========================== APOSTA COMBINADA ==========================
+function gerarApostaCombinadaInteligente(dados) {
     const palpites = gerarPalpitesCompletos(dados);
 
-    const filtrados = palpites.filter(p => {
-        const odd = (() => {
-            switch (p.nome) {
-                case 'Vitória Time 1': return dados.odds.casa;
-                case 'Empate': return dados.odds.empate;
-                case 'Vitória Time 2': return dados.odds.fora;
-                case '+1.5 Gols': return dados.odds.mais15;
-                case '+2.5 Gols': return dados.odds.mais25;
-                case 'Menos 3.5 Gols': return dados.odds.menos35;
-                case 'Ambos Marcam': return dados.odds.ambos;
-                case '+5 Escanteios': return 1.8;
-                default: return 1;
-            }
-        })();
-        return odd > 2 && p.ev > 0;
-    });
+    const categorias = {
+        resultado: palpites.filter(p => ['Vitória Time 1', 'Empate', 'Vitória Time 2'].includes(p.nome)),
+        gols: palpites.filter(p => ['+1.5 Gols', '+2.5 Gols', 'Menos 3.5 Gols', 'Ambos Marcam'].includes(p.nome)),
+        escanteios: palpites.filter(p => p.nome === '+5 Escanteios')
+    };
 
-    const container = document.getElementById('resultado-combinada');
-    container.innerHTML = ''; // limpa a aposta combinada anterior
+    const melhorProb = arr => arr.length ? arr.reduce((a, b) => a.prob > b.prob ? a : b) : null;
+    const combinada = [];
 
-    if (filtrados.length < 2) {
-        container.innerHTML = "<span>Não há palpites suficientes com odds > 2 e EV positivo para combinar.</span>";
-        return;
-    }
+    const palpiteResultado = melhorProb(categorias.resultado);
+    if (palpiteResultado) combinada.push(palpiteResultado);
 
-    const combinada = filtrados.slice(0, 2);
-    const oddCombinada = combinada.reduce((acc, p) => {
-        const odd = (() => {
-            switch (p.nome) {
-                case 'Vitória Time 1': return dados.odds.casa;
-                case 'Empate': return dados.odds.empate;
-                case 'Vitória Time 2': return dados.odds.fora;
-                case '+1.5 Gols': return dados.odds.mais15;
-                case '+2.5 Gols': return dados.odds.mais25;
-                case 'Menos 3.5 Gols': return dados.odds.menos35;
-                case 'Ambos Marcam': return dados.odds.ambos;
-                case '+5 Escanteios': return 1.8;
-                default: return 1;
-            }
-        })();
+    let palpiteGol = null;
+    const probMais15 = categorias.gols.find(p => p.nome === '+1.5 Gols')?.prob || 0;
+    const probMais25 = categorias.gols.find(p => p.nome === '+2.5 Gols')?.prob || 0;
+    const probMenos35 = categorias.gols.find(p => p.nome === 'Menos 3.5 Gols')?.prob || 0;
+    const probBtts = categorias.gols.find(p => p.nome === 'Ambos Marcam')?.prob || 0;
+
+    const opcoesGol = [];
+    if (probMais15 > probBtts && probMais15 > 30) opcoesGol.push(categorias.gols.find(p => p.nome === '+1.5 Gols'));
+    else if (probBtts > 30) opcoesGol.push(categorias.gols.find(p => p.nome === 'Ambos Marcam'));
+    if (probMais25 > probMenos35 && probMais25 > 30) opcoesGol.push(categorias.gols.find(p => p.nome === '+2.5 Gols'));
+    else if (probMenos35 > 30) opcoesGol.push(categorias.gols.find(p => p.nome === 'Menos 3.5 Gols'));
+
+    palpiteGol = melhorProb(opcoesGol.filter(p => p));
+    if (palpiteGol) combinada.push(palpiteGol);
+
+    const palpiteEsc = melhorProb(categorias.escanteios);
+    if (palpiteEsc && palpiteEsc.prob > 50) combinada.push(palpiteEsc);
+
+    const selecionados = combinada.filter(p => p).slice(0, 4);
+    const oddCombinada = selecionados.reduce((acc, p) => {
+        let odd = 1;
+        switch (p.nome) {
+            case 'Vitória Time 1': odd = dados.odds.casa; break;
+            case 'Empate': odd = dados.odds.empate; break;
+            case 'Vitória Time 2': odd = dados.odds.fora; break;
+            case '+1.5 Gols': odd = dados.odds.mais15; break;
+            case '+2.5 Gols': odd = dados.odds.mais25; break;
+            case 'Menos 3.5 Gols': odd = dados.odds.menos35; break;
+            case 'Ambos Marcam': odd = dados.odds.ambos; break;
+            case '+5 Escanteios': odd = dados.odds.escanteios; break;
+        }
         return acc * odd;
     }, 1);
 
+    const container = document.getElementById('resultado-combinada');
+    container.innerHTML = '';
     const div = document.createElement('div');
     div.className = 'card-combinada';
-    div.innerHTML = `<strong>${combinada.map(p => p.nome).join(' + ')}</strong><br>Odd combinada: <strong>${oddCombinada.toFixed(2)}</strong>`;
+    div.innerHTML = `<strong>${selecionados.map(p => p.nome).join(' + ')}</strong><br>Odd combinada: <strong>${oddCombinada.toFixed(2)}</strong>`;
     container.appendChild(div);
 }
 
+function gerarApostaCombinadaValidada() {
+    const dados = capturarDados();
+    gerarApostaCombinadaInteligente(dados);
+}
 
 // ========================== EVENT LISTENERS ==========================
 document.addEventListener('DOMContentLoaded', () => {
-    document.getElementById('auto-preencher')?.addEventListener('click', () => preencherExemploGenerico());
+    document.getElementById('auto-preencher')?.addEventListener('click', preencherExemplo);
     document.getElementById('gerar-analise')?.addEventListener('click', () => exibirResultados(capturarDados()));
-    document.getElementById('limpar')?.addEventListener('click', () => limparTudo());
-    document.getElementById('gerar-combinada')?.addEventListener('click', () => gerarApostaCombinada(capturarDados()));
+    document.getElementById('gerar-combinada')?.addEventListener('click', gerarApostaCombinadaValidada);
+    document.getElementById('limpar')?.addEventListener('click', limparTudo);
 });
+
+// ========================== PREENCHIMENTO AUTOMÁTICO ==========================
+function preencherExemplo() {
+    for (let i = 1; i <= 5; i++) {
+        setVal(`ultimo${i}-time1-t1`, 1); setVal(`ultimo${i}-time2-t1`, 2);
+        setVal(`ultimo${i}-time1-t2`, 2); setVal(`ultimo${i}-time2-t2`, 1);
+        setVal(`confronto${i}-time1`, 1); setVal(`confronto${i}-time2`, 2);
+    }
+
+    setVal('ganhos-time1', 2); setVal('ganhos-time2', 1);
+    setVal('btts-time1', 1); setVal('btts-time2', 1);
+    setVal('over25-time1', 1); setVal('over25-time2', 0);
+    setVal('primeiro-gol-time1', 1); setVal('primeiro-gol-time2', 0);
+    setVal('sofre-primeiro-time1', 0); setVal('sofre-primeiro-time2', 1);
+    setVal('empate-vitoria-time1', 1); setVal('empate-vitoria-time2', 0);
+    setVal('vitoria-1tempo-time1', 1); setVal('vitoria-1tempo-time2', 0);
+    setVal('clean-sheet-time1', 0); setVal('clean-sheet-time2', 0);
+
+    setVal('gols-marcados-time1', 2); setVal('gols-marcados-time2', 1);
+    setVal('gols-sofridos-time1', 1); setVal('gols-sofridos-time2', 2);
+    setVal('xg-time1', 1.2); setVal('xg-time2', 0.8);
+    setVal('xg-sofridos-time1', 1.1); setVal('xg-sofridos-time2', 1);
+    setVal('chutes-time1', 10); setVal('chutes-time2', 8);
+    setVal('chutes-gol-time1', 5); setVal('chutes-gol-time2', 4);
+    setVal('escanteios-time1', 6); setVal('escanteios-time2', 4);
+    setVal('cartoes-time1', 1); setVal('cartoes-time2', 2);
+
+    setVal('oddCasa', 1.9); setVal('oddEmpate', 3.2); setVal('oddFora', 2.5);
+    setVal('oddMais15', 1.5); setVal('oddMais25', 2.0); setVal('oddMenos35', 1.7);
+    setVal('oddAmbosMarcam', 1.8); setVal('oddEscanteios', 1.6);
+
+    insertMessage("Exemplo preenchido!");
+}
+
+
+
 
 
 
